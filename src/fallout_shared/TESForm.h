@@ -43,7 +43,7 @@ class TESForm : public BaseFormComponent {
   public:
 	static bool bFormIDsBashed;
 	static NiTPointerMap<uint, TESForm*>* pAllForms;
-	// static NiTLargePrimitiveArray<TESForm *>* pAlteredForms;
+	static NiTLargePrimitiveArray<TESForm*>* pAlteredForms;
 	// static BSTCaseInsensitiveStringMap<TESForm *>* pAllFormsByEditorID;
 
 	TESForm(const TESForm&);
@@ -219,20 +219,20 @@ class TESForm : public BaseFormComponent {
 	void CopyAllComponents(TESForm*);
 	bool CompareAllComponents(TESForm*);
 	virtual bool BelongsInGroup(FORM*, bool, bool);
-	//   public: virtual void CreateGroupData(FORM*, FORM_GROUP*);
+	virtual void CreateGroupData(FORM*, FORM_GROUP*);
 	uint GetFormEditorIDLength();
 	virtual const char* GetFormEditorID();
 	bool SetFormEditorID(HWND*, uint);
 	bool SetFormEditorID(const char*);
-	void SetVCVersion(unsigned char);
-	unsigned char GetVCVersion();
-	unsigned char GetVCPrevVersion();
+	void SetVCVersion(u8);
+	u8 GetVCVersion();
+	u8 GetVCPrevVersion();
 	void IncVCVersion();
 	void DecVCVersion();
 	void SetVersionControl(uint);
 	uint GetVersionControl() const;
-	unsigned char GetCurrentUser() const;
-	unsigned char GetLastUser() const;
+	u8 GetCurrentUser() const;
+	u8 GetLastUser() const;
 	u16 GetVersionControlDate() const;
 	bool IsLastUserRegion();
 	bool IsCurrentUserRegion();
@@ -242,7 +242,7 @@ class TESForm : public BaseFormComponent {
 	u16 GetVersionControlYear() const;
 	virtual bool IsParentForm();
 	virtual bool IsParentFormTree();
-	virtual bool IsFormTypeChild(unsigned char);
+	virtual bool IsFormTypeChild(u8);
 
   public:
 	virtual bool Activate(TESObjectREFR*, TESObjectREFR*, bool, TESBoundObject*,
@@ -267,10 +267,10 @@ class TESForm : public BaseFormComponent {
 	static void RunPostDuplicateProcess(NiTPointerMap<TESForm*, TESForm*>*);
 	static TESForm* GetFormByNumericID(uint);
 	static TESForm* GetFormByEditorID(const char*);
-	static TESForm* GetFormByFullName(const char*, unsigned char);
-	static const char* GetFormTypeString(unsigned char);
+	static TESForm* GetFormByFullName(const char*, u8);
+	static const char* GetFormTypeString(u8);
 	static ENUM_FORM_ID GetFormTypeFromFormString(uint);
-	static bool CanBeOnLocalMap(unsigned char);
+	static bool CanBeOnLocalMap(u8);
 	static bool IsDefaultForm(uint);
 	static bool FixFormEditorID(const char*);
 	static bool FixFormEditorID(char*);

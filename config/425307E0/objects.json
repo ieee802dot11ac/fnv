@@ -1038,7 +1038,7 @@
 			"fallout_shared/TESLevItem.cpp": "NonMatching",
 			"fallout_shared/TESLevCreature.cpp": "NonMatching",
 			"fallout_shared/TESLevCharacter.cpp": "NonMatching",
-			"fallout_shared/TESKey.cpp": "NonMatching",
+			"fallout_shared/TESKey.cpp": "Matching",
 			"fallout_shared/TESGrass.cpp": "NonMatching",
 			"fallout_shared/TESFurniture.cpp": "NonMatching",
 			"fallout_shared/TESFlora.cpp": "NonMatching",

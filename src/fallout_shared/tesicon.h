@@ -1,6 +1,6 @@
 #pragma once
 
-#include "fallout_shared/testexture.h"
+#include "fallout_shared/TESTexture.h"
 
 class TESIcon : public TESTexture {
   public:

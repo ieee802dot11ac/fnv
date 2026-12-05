@@ -252,6 +252,13 @@ void BSAudio::ClearSecondaryVolumes() {
 	BSAudioManager::QInstance().ClearSecondaryVolumes();
 }
 
+BSSimpleList<AudioDebugString*>* BSAudio::GetDebugString(uint aiPage) {
+	AutoMemContext amc(
+		MEM_CONTEXT_AUDIO, true,
+		"D:\\_Fallout3\\Platforms\\Common\\Code\\BSAudio\\BSAudio.cpp", 286);
+	return BSAudioManager::QInstance().GetDebugString(aiPage);
+}
+
 void BSAudio::Precache(char* apSoundName, uint aiFlags) {
 	AutoMemContext amc(
 		MEM_CONTEXT_AUDIO, true,

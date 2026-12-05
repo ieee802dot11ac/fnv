@@ -6,10 +6,10 @@
 #include "fallout_shared/TESForm.h"
 #include "fallout_shared/TESHair.h"
 #include "fallout_shared/TESSkill.h"
+#include "fallout_shared/TESTexture.h"
 #include "fallout_shared/actorvalue.h"
 #include "fallout_shared/tesfullname.h"
 #include "fallout_shared/tesmodel.h"
-#include "fallout_shared/testexture.h"
 #include "nimain/NiTArray.h"
 
 struct RACE_DATA {				/* Size=0x24 */

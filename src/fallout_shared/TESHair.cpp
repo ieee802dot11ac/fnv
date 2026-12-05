@@ -1,8 +1,8 @@
 #include "TESHair.h"
 #include "fallout_shared/Defines.h"
+#include "fallout_shared/TESTexture.h"
 #include "fallout_shared/enums.h"
 #include "fallout_shared/tesfullname.h"
-#include "fallout_shared/testexture.h"
 #include "stdlib.h"
 
 void TESHair::InitializeData() { cFlags = 0; }

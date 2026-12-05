@@ -4,8 +4,8 @@
 #include "fallout_shared/SkillLevel.h"
 #include "fallout_shared/TESDescription.h"
 #include "fallout_shared/TESForm.h"
+#include "fallout_shared/TESTexture.h"
 #include "fallout_shared/actorvalue.h"
-#include "fallout_shared/testexture.h"
 #include "types.h"
 
 struct SKILL_BONUS {

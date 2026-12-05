@@ -1,9 +1,15 @@
 #pragma once
 
+#include "bsaudio/BSAudio.h"
 #include "bsaudio/BSSoundHandle.h"
 #include "bscore/BSCriticalSection.h"
+#include "bscore/BSSemaphore.h"
+#include "bscore/BSThread.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/memorymanager.h"
+#include "bsmain/QueuedFiles.h"
 #include "nimain/NiAVObject.h"
+#include "nimain/NiTPointerMap.h"
 #include <types.h>
 
 enum SOUND_MSG {
@@ -129,6 +135,40 @@ class AudioMessageStack {
 	bool bBottomless;		 // 0x4
 	BSSoundMessage* pTop;	 // 0x8
 	uint iTimeLastAllocated; // 0xc
+};
+
+class BSGameSound;
+class BSSoundInfo;
+
+class AudioLoadTask : public QueuedFileEntry {
+  public:
+	AudioLoadTask(BSGameSound*);
+	virtual ~AudioLoadTask();
+	virtual void Run();
+	virtual void Finish();
+	virtual void Cancel(BS_TASK_STATE, void*);
+	virtual bool GetDescription(char*, unsigned int);
+	virtual unsigned char GetFileIndex();
+	BSGameSound* GetSound();
+
+  private:
+	BSGameSound* pSound; // 0x30
+};
+
+class BSAudioManagerThread : public BSThread {
+  public:
+	BSAudioManagerThread();
+	virtual ~BSAudioManagerThread();
+	virtual uint ThreadProc();
+	void WaitSuspended();
+	void Suspended();
+	void Resume();
+	void Exited();
+
+  private:
+	BSSemaphore m_SuspendSema;	 // 0x40
+	BSSemaphore m_SuspendedSema; // 0x4c
+	bool m_bSuspended;			 // 0x58
 };
 
 class BSAudioManager {
@@ -259,8 +299,16 @@ class BSAudioManager {
 		fRadioSecondaryVolume = f;
 		VolumeChanged();
 	}
-	void ClearSecondaryVolumes();
-	// BSSimpleList<AudioDebugString *> *GetDebugString(uint);
+	void ClearSecondaryVolumes() {
+		fMasterSecondaryVolume = 0;
+		fFootSecondaryVolume = 0;
+		fVoiceSecondaryVolume = 0;
+		fEffectsSecondaryVolume = 0;
+		fMusicSecondaryVolume = 0;
+		fRadioSecondaryVolume = 0;
+		VolumeChanged();
+	}
+	BSSimpleList<AudioDebugString*>* GetDebugString(uint);
 	uint GetNextID();
 	void SetAudioCacheSizeInK(uint);
 	uint GetAudioCacheSizeInK();
@@ -273,7 +321,7 @@ class BSAudioManager {
 	void Precache(char*, uint);
 	bool IsInCache(uint, bool);
 	void SetIgnoreGlobalTimeMultiplier(bool);
-	// void RemoveLoadTask(AudioLoadTask *);
+	void RemoveLoadTask(AudioLoadTask*);
 	BSAudioManager(const BSAudioManager&);
 	BSAudioManager& operator=(const BSAudioManager&);
 
@@ -283,7 +331,7 @@ class BSAudioManager {
 	BSAudioManager();
 
   private:
-	// void Precache(BSGameSound *);
+	void Precache(BSGameSound*);
 	void Process();
 	void ProcessMessages();
 	bool ProcessMessage(BSSoundMessage*);
@@ -292,56 +340,56 @@ class BSAudioManager {
 	void FreeMessage(BSSoundMessage*);
 	BSSoundMessage* GetFreeQueueMessage();
 	void FreeQueueMessage(BSSoundMessage*);
-	// void AddToCache(BSGameSound *);
-	// BSGameSound *GetFromCache(uint, uint, uint);
+	void AddToCache(BSGameSound*);
+	BSGameSound* GetFromCache(uint, uint, uint);
 	bool IsPausedType(uint);
 	bool SetPausedType(uint, bool);
 	bool ClearPausedType(uint, bool);
-	// void SetVoiceState(uint, BSGameSound *);
+	void SetVoiceState(uint, BSGameSound*);
 	void SynchVoiceStates();
-	int iMessageListIndex;			 // 0x004
-	int iMessageProcessingListIndex; // 0x008
-	// NiTPointerList<BSSoundMessage *> Messages[2]; // 0x00c
-	AudioMessageStack FreeMessages;		 // 0x024
-	AudioMessageStack FreeQueueMessages; // 0x034
-	AudioMessageStack GarbageMessages;	 // 0x044
-	// NiTPointerMap<int, BSGameSound *> SoundList; // 0x054
-	// NiTPointerMap<int, BSSoundInfo *> SoundStateMap; // 0x064
-	// NiTPointerMap<int, BSSoundInfo *> StateUpdateMap; // 0x074
-	// NiTPointerMap<int, NiPointer<NiAVObject> > MovingRefrList; // 0x084
-	// NiTPointerList<BSGameSound *> CachedSoundList; // 0x094
-	uint iCurrentCachSize;						// 0x0a0
-	uint iWeatherFlags;							// 0x0a4
-	float fCurrentGamehour;						// 0x0a8
-	BSCriticalSection MessageCritSection;		// 0x0ac
-	BSCriticalSection StateCritSection;			// 0x0d4
-	BSCriticalSection CacheCritSection;			// 0x0fc
-	BSCriticalSection ProcessingCritSection;	// 0x124
-	BSCriticalSection CacheLoadTaskCritSection; // 0x14c
-	// NiTPointerList<AudioLoadTask *> CacheLoadTaskList; // 0x174
-	uint iDelayTimerDelta;	 // 0x180
-	bool bPrecacheCompleted; // 0x184
-	bool bListenerMoved;	 // 0x185
-	uint dwAudioThreadID;	 // 0x188
-	// BSAudioManagerThread *pUpdateThread; // 0x18c
-	float fMasterVolume;			  // 0x190
-	float fFootVolume;				  // 0x194
-	float fVoiceVolume;				  // 0x198
-	float fEffectsVolume;			  // 0x19c
-	float fMusicVolume;				  // 0x1a0
-	float fRadioVolume;				  // 0x1a4
-	float fMasterSecondaryVolume;	  // 0x1a8
-	float fFootSecondaryVolume;		  // 0x1ac
-	float fVoiceSecondaryVolume;	  // 0x1b0
-	float fEffectsSecondaryVolume;	  // 0x1b4
-	float fMusicSecondaryVolume;	  // 0x1b8
-	float fRadioSecondaryVolume;	  // 0x1bc
-	uint iMuteMask;					  // 0x1c0
-	bool bDialogueFade;				  // 0x1c4
-	bool bListenerUnderwater;		  // 0x1c5
-	PAUSE_ENTRY* pPauseEntries;		  // 0x1c8
-	uint iPauseListSize;			  // 0x1cc
-	uint iNextID;					  // 0x1d0
-	bool bIgnoreGlobalTimeMultiplier; // 0x1d4
-	// static int AudioStringCompareFn(AudioDebugString *, AudioDebugString *);
+	int iMessageListIndex;									   // 0x004
+	int iMessageProcessingListIndex;						   // 0x008
+	NiTPointerList<BSSoundMessage*> Messages[2];			   // 0x00c
+	AudioMessageStack FreeMessages;							   // 0x024
+	AudioMessageStack FreeQueueMessages;					   // 0x034
+	AudioMessageStack GarbageMessages;						   // 0x044
+	NiTPointerMap<int, BSGameSound*> SoundList;				   // 0x054
+	NiTPointerMap<int, BSSoundInfo*> SoundStateMap;			   // 0x064
+	NiTPointerMap<int, BSSoundInfo*> StateUpdateMap;		   // 0x074
+	NiTPointerMap<int, NiPointer<NiAVObject> > MovingRefrList; // 0x084
+	NiTPointerList<BSGameSound*> CachedSoundList;			   // 0x094
+	uint iCurrentCachSize;									   // 0x0a0
+	uint iWeatherFlags;										   // 0x0a4
+	float fCurrentGamehour;									   // 0x0a8
+	BSCriticalSection MessageCritSection;					   // 0x0ac
+	BSCriticalSection StateCritSection;						   // 0x0d4
+	BSCriticalSection CacheCritSection;						   // 0x0fc
+	BSCriticalSection ProcessingCritSection;				   // 0x124
+	BSCriticalSection CacheLoadTaskCritSection;				   // 0x14c
+	NiTPointerList<AudioLoadTask*> CacheLoadTaskList;		   // 0x174
+	uint iDelayTimerDelta;									   // 0x180
+	bool bPrecacheCompleted;								   // 0x184
+	bool bListenerMoved;									   // 0x185
+	uint dwAudioThreadID;									   // 0x188
+	BSAudioManagerThread* pUpdateThread;					   // 0x18c
+	float fMasterVolume;									   // 0x190
+	float fFootVolume;										   // 0x194
+	float fVoiceVolume;										   // 0x198
+	float fEffectsVolume;									   // 0x19c
+	float fMusicVolume;										   // 0x1a0
+	float fRadioVolume;										   // 0x1a4
+	float fMasterSecondaryVolume;							   // 0x1a8
+	float fFootSecondaryVolume;								   // 0x1ac
+	float fVoiceSecondaryVolume;							   // 0x1b0
+	float fEffectsSecondaryVolume;							   // 0x1b4
+	float fMusicSecondaryVolume;							   // 0x1b8
+	float fRadioSecondaryVolume;							   // 0x1bc
+	uint iMuteMask;											   // 0x1c0
+	bool bDialogueFade;										   // 0x1c4
+	bool bListenerUnderwater;								   // 0x1c5
+	PAUSE_ENTRY* pPauseEntries;								   // 0x1c8
+	uint iPauseListSize;									   // 0x1cc
+	uint iNextID;											   // 0x1d0
+	bool bIgnoreGlobalTimeMultiplier;						   // 0x1d4
+	static int AudioStringCompareFn(AudioDebugString*, AudioDebugString*);
 };

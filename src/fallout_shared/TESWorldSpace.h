@@ -1,8 +1,8 @@
 #pragma once
 
+#include "fallout_shared/TESTexture.h"
 #include "fallout_shared/teschildcell.h"
 #include "fallout_shared/tesfullname.h"
-#include "fallout_shared/testexture.h"
 #include "nimain/NiPoint2.h"
 #include "nimain/NiTMap.h"
 #include "nimain/NiTPointerMap.h"

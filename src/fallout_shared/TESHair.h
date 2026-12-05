@@ -3,8 +3,8 @@
 #include "bscore/memorymanager.h"
 #include "fallout_shared/TESForm.h"
 #include "fallout_shared/TESFullName.h"
+#include "fallout_shared/TESTexture.h"
 #include "fallout_shared/tesmodel.h"
-#include "fallout_shared/testexture.h"
 
 class TESHair : public TESForm,
 				public TESFullName,

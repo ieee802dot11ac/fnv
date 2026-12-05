@@ -2,7 +2,7 @@
 
 #include "bscore/memorymanager.h"
 #include "fallout_shared/TESFullName.h"
-#include "fallout_shared/testexture.h"
+#include "fallout_shared/TESTexture.h"
 
 class TESEyes : public TESForm, public TESFullName, public TESTexture {
   public:

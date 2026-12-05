@@ -3,16 +3,25 @@
 #include "bsaudio/BSAudioListener.h"
 #include "bsaudio/BSAudioSynchTimer.h"
 #include "bsaudio/BSSoundHandle.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/memorymanager.h"
 #include "nimain/NiAVObject.h"
 #include "nimain/NiPoint3.h"
 #include <types.h>
 
+class AudioDebugString {
+  public:
+	AudioDebugString(uint, char*);
+	AudioDebugString();
+	uint iSoundID; // 0x0
+	char* pString; // 0x4
+};
+
 class BSAudio { /* Size=0x38 */
-	//   public: static SettingT<INISettingCollection> fDawnTime;
-	//   public: static SettingT<INISettingCollection> fDayTime;
-	//   public: static SettingT<INISettingCollection> fDuskTime;
-	//   public: static SettingT<INISettingCollection> fNightTime;
+				//   public: static SettingT<INISettingCollection> fDawnTime;
+				//   public: static SettingT<INISettingCollection> fDayTime;
+				//   public: static SettingT<INISettingCollection> fDuskTime;
+				//   public: static SettingT<INISettingCollection> fNightTime;
   public:
 	static BSSoundHandle VatsLoopHandle;
 	//   public: static SettingT<INISettingCollection> bEnableAudio;
@@ -112,8 +121,8 @@ class BSAudio { /* Size=0x38 */
 	uint GetMusicStartOffset();
 	void SetMusicSeek(bool);
 	bool GetMusicSeek();
-	// BSSimpleList<AudioDebugString *> *GetDebugString(uint);
-	// virtual BSGameSound *CreateNewGameSound(const char *);
+	BSSimpleList<AudioDebugString*>* GetDebugString(uint);
+	virtual class BSGameSound* CreateNewGameSound(const char*);
 	virtual void FixSoundPath(char*);
 	bool IsListenerUnderwater();
 	bool IsAudioEnabled() { return bAudioEnabled; }

@@ -1161,7 +1161,7 @@
 			"bsaudio/BSAudioManager.cpp": "NonMatching",
 			"bsaudio/BSAudioSynchTimer.cpp": "NonMatching",
 			"bsaudio/BSGameSound.cpp": "NonMatching",
-			"bsaudio/BSSoundHandle.cpp": "NonMatching",
+			"bsaudio/BSSoundHandle.cpp": "Matching",
 			"bsaudio/xenon/AtgAudio.cpp": "NonMatching",
 			"bsaudio/xenon/BSAudio_Xenon.cpp": "NonMatching",
 			"bsaudio/xenon/BSXenonAudio.cpp": "NonMatching",

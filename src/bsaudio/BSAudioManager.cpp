@@ -6,7 +6,8 @@ BSAudioManager& BSAudioManager::QInstance() {
 	return s_Instance;
 }
 
-BSAudioManager::BSAudioManager() {}
+BSAudioManager::BSAudioManager()
+	: SoundList(0), SoundStateMap(0), StateUpdateMap(0), MovingRefrList(0) {}
 
 BSAudioManager::~BSAudioManager() {}
 

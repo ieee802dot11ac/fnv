@@ -2,8 +2,8 @@
 
 #include "bsshader/BSShaderProperty.h"
 #include "fallout_shared/DecalData.h"
+#include "fallout_shared/TESTexture.h"
 #include "fallout_shared/tesobject.h"
-#include "fallout_shared/testexture.h"
 #include "nimain/NiTexture.h"
 
 class BSTextureSet : public NiObject {

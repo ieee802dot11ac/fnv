@@ -481,7 +481,7 @@
 	},
 	"newvegas": {
 		"progress_category": "newvegas",
-		"mw_version": "X360/16.00.10224.00",
+		"mw_version": "X360/16.00.11886.00",
 		"cflags": "base",
 		"objects": {
 			"fallout/ai/TrespassPackage.cpp": "NonMatching",

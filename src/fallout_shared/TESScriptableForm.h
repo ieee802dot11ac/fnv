@@ -27,3 +27,11 @@ class TESScriptableForm : public BaseFormComponent {
 	Script* pFormScript; // 0x4
 	bool bIsInitialized; // 0x8
 };
+
+#define LOADSCRIPTOB                                                           \
+	case SCRI_ID: {                                                            \
+		uint script_id = 0;                                                    \
+		apFile->GetChunkData(script_id);                                       \
+		SetFormScript(reinterpret_cast<Script*>(script_id));                   \
+		TESScriptableForm::InitItem(this);                                     \
+	} break;

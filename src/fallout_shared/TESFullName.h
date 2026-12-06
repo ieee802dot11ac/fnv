@@ -27,3 +27,8 @@ class TESFullName : public BaseFormComponent {
   private:
 	BSStringT<char> cFullName; // 4
 };
+
+#define LOADFULLNAME                                                           \
+	case FULL_ID: {                                                            \
+		LoadFullNameChunk(this, apFile);                                       \
+	} break;

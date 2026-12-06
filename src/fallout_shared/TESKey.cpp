@@ -8,8 +8,6 @@ TESKey::TESKey() {
 
 TESKey::~TESKey() {
 	// this one addr merged to *checks notes* 271 functions
-	// and i can't find a legal one where `this` has no offset
-	// so i'm just using some random function with no side effect
-	// fuck you michael
-	GetBoundSize();
+	// and i *assume* it's this one, but i have no way to be 100% sure
+	ClearData();
 }

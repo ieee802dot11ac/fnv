@@ -1,5 +1,6 @@
 #pragma once
 
+#include "bscore/memorymanager.h"
 #include "fallout_shared/BGSDestructibleObjectForm.h"
 #include "fallout_shared/BGSMessageIcon.h"
 #include "fallout_shared/BGSPickupPutdownSounds.h"
@@ -22,6 +23,8 @@ class TESObjectMISC : public TESBoundObject,
 					  public BGSMessageIcon,
 					  public BGSPickupPutdownSounds {
   public:
+	BS_MEM_OVERLOADS
+
 	TESObjectMISC();
 	virtual ~TESObjectMISC();
 	virtual void InitializeData();

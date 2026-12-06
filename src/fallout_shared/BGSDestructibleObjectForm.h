@@ -27,12 +27,12 @@ class BGSDestructibleObjectForm : public BaseFormComponent {
 	virtual void CopyComponent(BaseFormComponent*);
 	virtual bool CompareComponent(BaseFormComponent*);
 	void InitItem(TESForm*);
-	// DestructibleObjectData *GetData();
-	// DestructibleObjectStage *GetStage(unsigned int);
+	DestructibleObjectData* GetData();
+	DestructibleObjectStage* GetStage(unsigned int);
 	unsigned char GetStageCount();
-	// DestructibleObjectStage **AllocateStages(unsigned char);
+	DestructibleObjectStage** AllocateStages(unsigned char);
 	void SortStages();
-	// void AddStage(DestructibleObjectStage *);
+	void AddStage(DestructibleObjectStage*);
 	void RemoveStage(unsigned int);
 	bool HasValidStages();
 	bool GetTargetableInVATS();

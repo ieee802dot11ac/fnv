@@ -23,3 +23,8 @@ class BGSMessageIcon : public BaseFormComponent {
   private:
 	TESIcon Icon; // 0x4
 };
+
+#define LOADMESGICON                                                           \
+	case MICO_ID: {                                                            \
+		BGSMessageIcon::LoadMessageIcon(this, apFile);                         \
+	} break;

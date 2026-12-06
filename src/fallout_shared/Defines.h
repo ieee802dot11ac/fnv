@@ -24,6 +24,8 @@ inline void EndianSwapEq(uint& i) {
 	i = _byteswap_ulong(j);
 }
 
+inline void EndianSwapEq(u16& i) { i = _byteswap_ushort(i); }
+
 #define LOADOBJBOUND                                                           \
 	case OBND_ID: {                                                            \
 		LoadObjectBound(apFile);                                               \

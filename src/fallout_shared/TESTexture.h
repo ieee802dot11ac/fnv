@@ -15,12 +15,12 @@ class TESTexture : public BaseFormComponent {
 	void Save(CHUNK_ID);
 	virtual void CopyComponent(BaseFormComponent*);
 	virtual bool CompareComponent(BaseFormComponent*);
-	unsigned int GetTextureNameLength() const;
+	uint GetTextureNameLength() const;
 	const char* GetTextureName() const { return TextureName.String(); }
 	void SetTextureName(const char* aTextureName) {
 		TextureName.Set(aTextureName, 0);
 	}
-	virtual unsigned int GetMaxAllowedSize();
+	virtual uint GetMaxAllowedSize();
 	virtual const char* GetAsNormalFile(BSStringT<char>&) const;
 	virtual const char* GetAsSpecularFile(BSStringT<char>&) const;
 	virtual char* GetDefaultPath() const;

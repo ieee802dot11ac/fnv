@@ -1,8 +1,10 @@
 #include "calendar.h"
 #include "fallout_shared/TESForm.h"
+#include "fallout_shared/XGameSetting.h"
 #include <math.h>
 
 Calendar appCalendar;
+SettingT<GameSettingCollection>** pGSDay;
 
 void Calendar::ClearPointers() {
 	pGameYear = nullptr;
@@ -66,6 +68,18 @@ uint Calendar::GetMidnightsPassed() { return iMidnightsPassed; }
 
 DAYS_OF_THE_WEEK Calendar::GetDayOfTheWeek() {
 	return DAYS_OF_THE_WEEK(iMidnightsPassed % 7);
+}
+
+const char* Calendar::GetDayOfWeekString(void) {
+	DAYS_OF_THE_WEEK weekday = GetDayOfTheWeek();
+	if (weekday != DAY_NONE && weekday < DAY_COUNT) {
+		auto weekentry = pGSDay[weekday];
+		if (weekentry) {
+			return weekentry->String();
+		} else
+			return nullptr;
+	} else
+		return "Bad Day";
 }
 
 SEASON Calendar::GetSeason() {

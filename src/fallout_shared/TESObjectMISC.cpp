@@ -40,9 +40,6 @@ bool TESObjectMISC::Load(TESFile* apFile) {
 	for (CHUNK_ID chunk = apFile->GetTESChunk(); chunk != NO_CHUNK;
 		 chunk = apFile->GetTESChunk()) {
 		switch (chunk) {
-		case MODL_ID: {
-			LoadModelChunk(this, apFile);
-		} break;
 		case DATA_ID: {
 			LoadData(apFile, nullptr, 0);
 		} break;
@@ -77,6 +74,9 @@ bool TESObjectMISC::Load(TESFile* apFile) {
 		} break;
 		case DSTD_ID: {
 			LoadChunk(this, apFile);
+		} break;
+		case MODL_ID: {
+			LoadModelChunk(this, apFile);
 		} break;
 		default:
 			break;

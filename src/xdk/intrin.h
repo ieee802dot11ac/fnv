@@ -5,9 +5,10 @@
 extern "C" {
 #endif
 
-LONG _InterlockedIncrement(LONG volatile *Addend);
-LONG _InterlockedDecrement(LONG volatile *Addend);
+LONG _InterlockedIncrement(LONG volatile* Addend);
+LONG _InterlockedDecrement(LONG volatile* Addend);
 ULONG _byteswap_ulong(ULONG);
+USHORT _byteswap_ushort(USHORT);
 void _ReadBarrier(void);
 void _WriteBarrier(void);
 void _ReadWriteBarrier(void);

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "fallout_shared/tesglobal.h"
+#include "fallout_shared/TESGlobal.h"
 #include <types.h>
 
 enum DAYS_OF_THE_WEEK {
-	DAY_NONE = 0xff,
+	DAY_NONE = -1,
 	DAY_SUNDAY = 0x0000,
 	DAY_MONDAY = 0x0001,
 	DAY_TUESDAY = 0x0002,
